@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/raw/*.parquet
+data/raw/*.csv
+data/raw/*.json
+data/interim/*.parquet
+data/processed/*.parquet
+gx/uncommitted/
