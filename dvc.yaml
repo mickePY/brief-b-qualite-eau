@@ -1,0 +1,41 @@
+stages:
+  collecte:
+    cmd: python src/collecte.py
+    deps:
+      - src/collecte.py
+      - generer_brief_B_signalements.py
+    outs:
+      - data/raw/communes_75.parquet
+      - data/raw/communes_75.csv
+      - data/raw/analyses_hubeau_latest.parquet
+      - data/raw/signalements_usagers.csv
+
+  rgpd:
+    cmd: python src/rgpd.py
+    deps:
+      - src/rgpd.py
+      - data/raw/signalements_usagers.csv
+    outs:
+      - data/interim/signalements_rgpd.parquet
+
+  qualite:
+    cmd: python src/qualite.py
+    deps:
+      - src/qualite.py
+      - data/raw/analyses_hubeau_latest.parquet
+      - data/raw/communes_75.parquet
+      - data/interim/signalements_rgpd.parquet
+    outs:
+      - rapports/rapport_qualite.md:
+          cache: false
+
+  dataset:
+    cmd: python src/dataset.py
+    deps:
+      - src/dataset.py
+      - data/raw/analyses_hubeau_latest.parquet
+      - data/raw/communes_75.parquet
+      - data/interim/signalements_rgpd.parquet
+      - rapports/rapport_qualite.md
+    outs:
+      - data/processed/dataset_qualite_eau_ia.parquet
