@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  collecte:
+    cmd: python src/collecte.py
+    deps:
+    - path: generer_brief_B_signalements.py
+      hash: md5
+      md5: 2417b1ecdf65b3b7aab75552124744f2
+      size: 4547
+    - path: src/collecte.py
+      hash: md5
+      md5: a68c6667ee6de228411bceacd6620d44
+      size: 7661
+    outs:
+    - path: data/raw/analyses_hubeau_latest.parquet
+      hash: md5
+      md5: 686e043d77e2d7371865d3bdf6747ce6
+      size: 46465
+    - path: data/raw/communes_75.csv
+      hash: md5
+      md5: 353f5d154dbea18e620eff439c1f1fa2
+      size: 63
+    - path: data/raw/communes_75.parquet
+      hash: md5
+      md5: 3b0ffad0c8a85d72dd8fd375cda8f602
+      size: 3948
+    - path: data/raw/signalements_usagers.csv
+      hash: md5
+      md5: 2abab2623958cb8e320f423cdb9c3e64
+      size: 293232
+  rgpd:
+    cmd: python src/rgpd.py
+    deps:
+    - path: data/raw/signalements_usagers.csv
+      hash: md5
+      md5: 2abab2623958cb8e320f423cdb9c3e64
+      size: 293232
+    - path: src/rgpd.py
+      hash: md5
+      md5: 8ef59c06d9eb99c335edb3152d915275
+      size: 7036
+    outs:
+    - path: data/interim/signalements_rgpd.parquet
+      hash: md5
+      md5: 07b434d4d0de85ad9cb9d3dcbdb44c35
+      size: 37436
+  qualite:
+    cmd: python src/qualite.py
+    deps:
+    - path: data/interim/signalements_rgpd.parquet
+      hash: md5
+      md5: 07b434d4d0de85ad9cb9d3dcbdb44c35
+      size: 37436
+    - path: data/raw/analyses_hubeau_latest.parquet
+      hash: md5
+      md5: 686e043d77e2d7371865d3bdf6747ce6
+      size: 46465
+    - path: data/raw/communes_75.parquet
+      hash: md5
+      md5: 3b0ffad0c8a85d72dd8fd375cda8f602
+      size: 3948
+    - path: src/qualite.py
+      hash: md5
+      md5: babf5600752016b58deb1f85029c00b4
+      size: 7254
+    outs:
+    - path: rapports/rapport_qualite.md
+      hash: md5
+      md5: 219a4b7b631b4dfdc789aa0ab09322ce
+      size: 1518
+  dataset:
+    cmd: python src/dataset.py
+    deps:
+    - path: data/interim/signalements_rgpd.parquet
+      hash: md5
+      md5: 07b434d4d0de85ad9cb9d3dcbdb44c35
+      size: 37436
+    - path: data/raw/analyses_hubeau_latest.parquet
+      hash: md5
+      md5: 686e043d77e2d7371865d3bdf6747ce6
+      size: 46465
+    - path: data/raw/communes_75.parquet
+      hash: md5
+      md5: 3b0ffad0c8a85d72dd8fd375cda8f602
+      size: 3948
+    - path: rapports/rapport_qualite.md
+      hash: md5
+      md5: 219a4b7b631b4dfdc789aa0ab09322ce
+      size: 1518
+    - path: src/dataset.py
+      hash: md5
+      md5: edf282aa45f19eefc0d51bb76d8d1607
+      size: 3292
+    outs:
+    - path: data/processed/dataset_qualite_eau_ia.parquet
+      hash: md5
+      md5: b448cc9e48d74c713ba1de4130b33e4a
+      size: 48694
