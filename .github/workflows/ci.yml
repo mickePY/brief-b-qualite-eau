@@ -1,0 +1,28 @@
+name: CI - Tests Unitaires et Verification Syntaxe
+
+on:
+  push:
+    branches: [ main, "yves/*", "soualiho/*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  tests-qualite-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation de Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installation des dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Exécution des 10 tests unitaires RGPD (pytest)
+        run: |
+          pytest -v tests/test_rgpd.py
