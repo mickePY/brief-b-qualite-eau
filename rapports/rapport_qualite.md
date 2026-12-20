@@ -1,6 +1,6 @@
 # Rapport de contrôle qualité (Great Expectations 1.x)
 
-- **Date d'exécution** : 2026-12-20 21:13 UTC
+- **Date d'exécution** : 2026-12-20 21:21 UTC
 - **Test négatif (détection fuite PII simulée)** : VALIDÉ (rejet effectif)
 - **Analyses Hub'Eau** : SUCCÈS (5000 lignes)
 - **Référentiel Communes** : SUCCÈS (1 lignes)
